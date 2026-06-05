@@ -74,6 +74,26 @@ counters() ->
         {help, "Total router decisions."},
         {labels, [router, decision_type]}
     ]),
+    prometheus_counter:declare([
+        {name, gakudan_lease_claimed_total},
+        {help, "Total runs claimed via lease (horizontal scale-out)."},
+        {labels, []}
+    ]),
+    prometheus_counter:declare([
+        {name, gakudan_lease_renewed_total},
+        {help, "Total run-lease renewals."},
+        {labels, []}
+    ]),
+    prometheus_counter:declare([
+        {name, gakudan_lease_lost_total},
+        {help, "Total runs fenced after losing their lease."},
+        {labels, []}
+    ]),
+    prometheus_counter:declare([
+        {name, gakudan_lease_renew_failures_total},
+        {help, "Total lease-renewal failures."},
+        {labels, []}
+    ]),
     ok.
 
 histograms() ->

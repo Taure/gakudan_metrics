@@ -9,6 +9,7 @@
     llm_request_records_tokens_and_duration/1,
     tool_run_records_outcome/1,
     router_decide_records_decision/1,
+    lease_events_increment_counters/1,
     scrape_returns_prometheus_text/1
 ]).
 
@@ -19,6 +20,7 @@ all() ->
         llm_request_records_tokens_and_duration,
         tool_run_records_outcome,
         router_decide_records_decision,
+        lease_events_increment_counters,
         scrape_returns_prometheus_text
     ].
 
@@ -107,6 +109,22 @@ router_decide_records_decision(_Config) ->
         Before + 1,
         counter_value(gakudan_router_decisions_total, [~"round_robin", ~"next"])
     ).
+
+lease_events_increment_counters(_Config) ->
+    ClaimedBefore = counter_value(gakudan_lease_claimed_total, []),
+    RenewedBefore = counter_value(gakudan_lease_renewed_total, []),
+    LostBefore = counter_value(gakudan_lease_lost_total, []),
+    FailedBefore = counter_value(gakudan_lease_renew_failures_total, []),
+    telemetry:execute([gakudan, lease, claimed], #{count => 3}, #{owner_id => ~"node-a"}),
+    telemetry:execute([gakudan, lease, renewed], #{count => 5}, #{owner_id => ~"node-a"}),
+    telemetry:execute([gakudan, lease, lost], #{count => 1}, #{run_id => ~"r1"}),
+    telemetry:execute(
+        [gakudan, lease, renew, failed], #{count => 1}, #{owner_id => ~"node-a", reason => timeout}
+    ),
+    ?assertEqual(ClaimedBefore + 3, counter_value(gakudan_lease_claimed_total, [])),
+    ?assertEqual(RenewedBefore + 5, counter_value(gakudan_lease_renewed_total, [])),
+    ?assertEqual(LostBefore + 1, counter_value(gakudan_lease_lost_total, [])),
+    ?assertEqual(FailedBefore + 1, counter_value(gakudan_lease_renew_failures_total, [])).
 
 scrape_returns_prometheus_text(_Config) ->
     Body = iolist_to_binary(prometheus_text_format:format()),

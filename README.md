@@ -46,9 +46,13 @@ cowboy:start_clear(http, [{port, 8080}], #{env => #{dispatch => Dispatch}}).
 | `gakudan_tool_exceptions_total` | counter | `tool` |
 | `gakudan_router_decisions_total` | counter | `router`, `decision_type` |
 | `gakudan_router_decide_duration_seconds` | histogram | `router` |
+| `gakudan_lease_claimed_total` | counter | - |
+| `gakudan_lease_renewed_total` | counter | - |
+| `gakudan_lease_lost_total` | counter | - |
+| `gakudan_lease_renew_failures_total` | counter | - |
 
-High-cardinality keys (`run_id`, `turn`) deliberately stay out of metric
-labels. They are still on the raw telemetry events for tracing or audit
+High-cardinality keys (`run_id`, `turn`, `owner_id`) deliberately stay out of
+metric labels. They are still on the raw telemetry events for tracing or audit
 sinks.
 
 ## Grafana dashboard

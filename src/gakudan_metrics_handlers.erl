@@ -16,7 +16,11 @@ Attached by `gakudan_metrics:setup/0`. Idempotent: attaching the same
     [gakudan, llm, request, exception],
     [gakudan, tool, run, stop],
     [gakudan, tool, run, exception],
-    [gakudan, router, decide, stop]
+    [gakudan, router, decide, stop],
+    [gakudan, lease, claimed],
+    [gakudan, lease, renewed],
+    [gakudan, lease, lost],
+    [gakudan, lease, renew, failed]
 ]).
 
 -spec attach(term()) -> ok.
@@ -108,6 +112,18 @@ handle([gakudan, router, decide, stop], Measurements, Meta, _Config) ->
         [Router],
         native_to_seconds(maps:get(duration, Measurements, 0))
     ),
+    ok;
+handle([gakudan, lease, claimed], Measurements, _Meta, _Config) ->
+    inc_by(gakudan_lease_claimed_total, [], maps:get(count, Measurements, 0)),
+    ok;
+handle([gakudan, lease, renewed], Measurements, _Meta, _Config) ->
+    inc_by(gakudan_lease_renewed_total, [], maps:get(count, Measurements, 0)),
+    ok;
+handle([gakudan, lease, lost], Measurements, _Meta, _Config) ->
+    inc_by(gakudan_lease_lost_total, [], maps:get(count, Measurements, 1)),
+    ok;
+handle([gakudan, lease, renew, failed], Measurements, _Meta, _Config) ->
+    inc_by(gakudan_lease_renew_failures_total, [], maps:get(count, Measurements, 1)),
     ok;
 handle(_Event, _Measurements, _Meta, _Config) ->
     ok.
