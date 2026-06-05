@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.39.1">
+    <meta name="project" content="gakudan_metrics v0.1.4">
+
+
+    <title>gakudan_metrics — gakudan_metrics v0.1.4</title>
+
+    <link rel="stylesheet" href="dist/html-erlang-7YNYEB7F.css" />
+
+    <script defer src="dist/sidebar_items-C6E48230.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-HBZYRXZS.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+      <div>
+        <a href="readme.html" class="sidebar-projectName" translate="no">
+gakudan_metrics
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v0.1.4
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras=""></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of gakudan_metrics</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">gakudan_metrics</span> 
+      <small class="app-vsn" translate="no">(gakudan_metrics v0.1.4)</small>
+
+    </h1>
+
+      <a href="https://github.com/Taure/gakudan_metrics/blob/v0.1.4/src/gakudan_metrics.erl#L1" title="View Source" class="icon-action" rel="help">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        <span class="sr-only">View Source</span>
+      </a>
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>Prometheus exporter for <code class="inline">gakudan</code>.</p><p>Declares Prometheus metrics for every event in the gakudan telemetry surface
+(see <a href="https://github.com/Taure/gakudan/blob/main/docs/adr/0001-telemetry-events.md">ADR 0001</a>)
+and attaches <code class="inline">:telemetry</code> handlers that translate events into counter / sum /
+histogram updates.</p><p>Quickstart:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="1419139467-1">{</span><span class="ss">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_</span><span class="p" data-group-id="1419139467-1">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p" data-group-id="1419139467-2">(</span><span class="ss">gakudan_metrics</span><span class="p" data-group-id="1419139467-2">)</span><span class="p">,</span><span class="w">
+</span><span class="p" data-group-id="1419139467-3">{</span><span class="ss">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_</span><span class="p" data-group-id="1419139467-3">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">gakudan_metrics</span><span class="p">:</span><span class="nf">start_listener</span><span class="p" data-group-id="1419139467-4">(</span><span class="mi">9568</span><span class="p" data-group-id="1419139467-4">)</span><span class="p">.</span></code></pre><p>Point Prometheus at <code class="inline">:9568/metrics</code>. Import <code class="inline">priv/grafana/gakudan.json</code>.</p><p>To mount the scrape handler on an existing Cowboy listener instead of
+standing up your own:</p><pre><code class="makeup erlang" translate="no"><span class="n">Routes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p" data-group-id="5349461600-1">[</span><span class="w">
+    </span><span class="p" data-group-id="5349461600-2">{</span><span class="s">&quot;/metrics&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">prometheus_cowboy2_handler</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="5349461600-3">[</span><span class="p" data-group-id="5349461600-3">]</span><span class="p" data-group-id="5349461600-2">}</span><span class="p">,</span><span class="w">
+    </span><span class="c1">%% ...your other routes</span><span class="w">
+</span><span class="p" data-group-id="5349461600-1">]</span><span class="p">.</span></code></pre>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h1 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h1>
+<div class="summary-functions summary">
+  <h2>
+    <a href="#functions">Functions</a>
+  </h2>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#setup/0" data-no-tooltip="" translate="no">setup()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Declare metrics and attach telemetry handlers. Idempotent.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#start_listener/1" data-no-tooltip="" translate="no">start_listener(Port)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Start a standalone Cowboy listener on <code class="inline">Port</code> serving <code class="inline">/metrics</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#start_listener/2" data-no-tooltip="" translate="no">start_listener(Port, ExtraProtoOpts)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Like <a><code class="inline">start_listener/1</code></a> with extra Cowboy <code class="inline">protocol_opts</code> overrides.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#stop_listener/0" data-no-tooltip="" translate="no">stop_listener()</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Stop the standalone listener started by <code class="inline">start_listener/1,2</code>.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h1 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h1>
+
+    <div class="functions-list">
+<section class="detail" id="setup/0">
+
+  <div class="detail-header">
+    <a href="#setup/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">setup()</h1>
+
+
+        <a href="https://github.com/Taure/gakudan_metrics/blob/v0.1.4/src/gakudan_metrics.erl#L37" class="icon-action" rel="help" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">-spec</span> setup() -> ok.</pre>
+
+      </div>
+
+<p>Declare metrics and attach telemetry handlers. Idempotent.</p>
+  </section>
+</section>
+<section class="detail" id="start_listener/1">
+
+  <div class="detail-header">
+    <a href="#start_listener/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">start_listener(Port)</h1>
+
+
+        <a href="https://github.com/Taure/gakudan_metrics/blob/v0.1.4/src/gakudan_metrics.erl#L44" class="icon-action" rel="help" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">-spec</span> start_listener(<a href="https://www.erlang.org/doc/apps/kernel/inet.html#t:port_number/0">inet:port_number</a>()) -> {ok, <a href="https://www.erlang.org/doc/apps/erts/erlang.html#t:pid/0">pid</a>()} | {error, <a href="https://www.erlang.org/doc/apps/erts/erlang.html#t:term/0">term</a>()}.</pre>
+
+      </div>
+
+<p>Start a standalone Cowboy listener on <code class="inline">Port</code> serving <code class="inline">/metrics</code>.</p>
+  </section>
+</section>
+<section class="detail" id="start_listener/2">
+
+  <div class="detail-header">
+    <a href="#start_listener/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">start_listener(Port, ExtraProtoOpts)</h1>
+
+
+        <a href="https://github.com/Taure/gakudan_metrics/blob/v0.1.4/src/gakudan_metrics.erl#L49" class="icon-action" rel="help" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">-spec</span> start_listener(<a href="https://www.erlang.org/doc/apps/kernel/inet.html#t:port_number/0">inet:port_number</a>(), <a href="https://www.erlang.org/doc/apps/erts/erlang.html#t:map/0">map</a>()) -> {ok, <a href="https://www.erlang.org/doc/apps/erts/erlang.html#t:pid/0">pid</a>()} | {error, <a href="https://www.erlang.org/doc/apps/erts/erlang.html#t:term/0">term</a>()}.</pre>
+
+      </div>
+
+<p>Like <a href="#start_listener/1"><code class="inline">start_listener/1</code></a> with extra Cowboy <code class="inline">protocol_opts</code> overrides.</p>
+  </section>
+</section>
+<section class="detail" id="stop_listener/0">
+
+  <div class="detail-header">
+    <a href="#stop_listener/0" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">stop_listener()</h1>
+
+
+        <a href="https://github.com/Taure/gakudan_metrics/blob/v0.1.4/src/gakudan_metrics.erl#L58" class="icon-action" rel="help" aria-label="View Source">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+        </a>
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">-spec</span> stop_listener() -> ok | {error, not_found}.</pre>
+
+      </div>
+
+<p>Stop the standalone listener started by <code class="inline">start_listener/1,2</code>.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+      <p>
+
+          <span class="line">
+            <a href="https://hex.pm/packages/gakudan_metrics/0.1.4" class="footer-hex-package">Hex Package</a>
+
+            <a href="https://preview.hex.pm/preview/gakudan_metrics/0.1.4">Hex Preview</a>
+
+          </span>
+
+        <span class="line">
+          <button class="a-main footer-button display-quick-switch" title="Search HexDocs packages">
+            Search HexDocs
+          </button>
+
+            <a href="gakudan_metrics.epub" title="ePub version">
+              Download ePub version
+            </a>
+
+        </span>
+      </p>
+
+      <p class="built-using">
+        Built using
+        <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.39.1) for the
+
+          <a href="https://erlang.org" title="Erlang" target="_blank" translate="no">Erlang programming language</a>
+
+      </p>
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>
