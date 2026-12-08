@@ -14,7 +14,7 @@ on:
 
 jobs:
   ci:
-    uses: Taure/erlang-ci/.github/workflows/ci.yml@v2.1.1
+    uses: Taure/erlang-ci/.github/workflows/ci.yml@v2.3.2
     permissions:
       contents: write
       pull-requests: write
@@ -24,7 +24,6 @@ jobs:
       enable-ex-doc: true
       enable-hank: true
       enable-audit: true
-      audit-ignores: GHSA-g2wm-735q-3f56
       enable-coverage: true
       # ELP has no OTP 29 binary yet (matches the pillar repos); re-enable when
       # WhatsApp/erlang-language-platform ships an OTP 29 build.
