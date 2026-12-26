@@ -3,10 +3,11 @@
 `gakudan_metrics` is a thin adapter between two stable contracts:
 
 - **gakudan's telemetry event surface** (defined in [ADR 0001](https://github.com/Taure/gakudan/blob/main/docs/adr/0001-telemetry-events.md))
-- **the Prometheus scrape format** (via `telemetry_metrics_prometheus_core`)
+- **the Prometheus scrape format** (via the `prometheus` library)
 
-It owns no novel logic. Every metric is a direct translation of an upstream
-event, declared in `gakudan_metrics_definitions:all/0`.
+It owns no novel logic. Every metric is declared in
+`gakudan_metrics_definitions:declare/0` and updated from an upstream event by
+`gakudan_metrics_handlers`.
 
 ## Process tree
 
@@ -15,11 +16,10 @@ gakudan_metrics_sup
 └── (optional) gakudan_metrics_listener (Cowboy)
 ```
 
-When `auto_setup` is `true` (default), `gakudan_metrics_app:start/2` calls
-`gakudan_metrics:setup/0`, which hands the definitions to
-`telemetry_metrics_prometheus_core:init/1`. That call attaches one
-`:telemetry` handler per event referenced in the definitions. Handlers live
-in the Prometheus core's own supervision; we do not own them.
+When `auto_setup` is `true` (default), the application start calls
+`gakudan_metrics:setup/0`, which declares the metrics and attaches one
+`:telemetry` handler for all the gakudan events it translates. The handler is
+held by `telemetry`, not by a process in this application.
 
 The listener supervisor is intentionally empty until the user explicitly
 calls `gakudan_metrics:start_listener/1,2`. Most users mount
